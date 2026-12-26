@@ -5,7 +5,7 @@ export const duvidas = [
     p: 'Quais aparelhos vocês consertam?',
     r: 'Refrigeradores e ar-condicionado, em casas e comércios de Petrolina. Se o seu aparelho for de outro tipo, ligue antes para confirmar.'
   },
-  { p: 'Como sei o horário da visita?', r: 'O formulário envia um pedido, não uma confirmação. O dia e o horário só ficam marcados depois do contato por telefone.' },
+  { p: 'Como sei o horário da visita?', r: 'O formulário envia um pedido, não uma confirmação. O dia e o horário só ficam marcados depois da conversa por telefone ou WhatsApp.' },
   {
     p: 'Quanto custa o conserto?',
     r: 'Depende do aparelho e do defeito, por isso o site não mostra preço. Pergunte ao ligar como funcionam a visita e o orçamento. Pelo Código de Defesa do Consumidor (art. 40), você tem direito a um orçamento prévio com mão de obra, peças e condições de pagamento.'

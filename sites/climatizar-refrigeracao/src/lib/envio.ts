@@ -16,6 +16,11 @@ async function postar(url: string, corpo: unknown, cabecalhos: Record<string, st
   if (!r.ok) throw new Error(`destino respondeu ${r.status}`);
 }
 
+/** Sem destino, o site oferece só o WhatsApp em vez de um botão que falharia. Lido no build. */
+export function temDestino(env: Record<string, string | undefined> = process.env) {
+  return Boolean(env.AGENDAMENTO_WEBHOOK_URL || (env.RESEND_API_KEY && env.AGENDAMENTO_EMAIL_DESTINO && env.AGENDAMENTO_EMAIL_REMETENTE));
+}
+
 /**
  * Entrega o pedido em todos os destinos configurados.
  * Basta um deles aceitar: o pedido chegou à empresa.

@@ -14,7 +14,7 @@ const blocos = [
   ['Para que serve', 'Os dados são usados para retornar o contato e combinar o atendimento que você pediu.'],
   [
     'Como chega à empresa',
-    'O pedido é transmitido pelo servidor do site e por serviços de envio de mensagens até a caixa de entrada da empresa. O endereço IP é usado por alguns minutos, só na memória do servidor, para evitar envios em massa.'
+    'Pelo WhatsApp, a mensagem sai da sua própria conta e segue as regras desse aplicativo. Quando o envio é feito sem WhatsApp, o pedido passa pelo servidor do site e por serviços de envio de mensagens até a caixa de entrada da empresa. O endereço IP é usado por alguns minutos, só na memória do servidor, para evitar envios em massa.'
   ],
   ['Cookies', 'O site não usa cookies de publicidade nem ferramentas de rastreamento. O botão do Google Maps abre o site do Google, que tem regras próprias.']
 ];

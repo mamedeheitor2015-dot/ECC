@@ -1,6 +1,6 @@
 /**
  * Junta o site inteiro em um HTML que abre sem servidor nem internet.
- * Serve para prévia: o formulário valida os campos, mas não envia.
+ * Serve para prévia: o formulário envia pelo WhatsApp.
  *
  *   npm run build && node scripts/gerar-arquivo-unico.mjs saida.html
  */
@@ -38,13 +38,7 @@ const trocas = [
   ['components/secoes/Agendamento.tsx', 'href="/privacidade"', 'href="#/privacidade"'],
   ['components/Rodape.tsx', 'href="/privacidade"', 'href="#/privacidade"'],
   ['app/privacidade/page.tsx', /href="\/"/g, 'href="#/"'],
-  ['app/privacidade/page.tsx', 'base="/"', 'base=""'],
-  ['components/secoes/Agendamento.tsx', /await fetch\('\/api\/agendamento', \{[\s\S]*?\n {6}\}\);/, 'new Response(\'{"erro":"previa"}\', { status: 503 }); void site;'],
-  [
-    'components/secoes/Agendamento.tsx',
-    'const mensagens: Record<string, string> = {',
-    "const mensagens: Record<string, string> = { previa: 'Seus dados estão corretos, mas esta é uma prévia e nada foi enviado. No site publicado, o pedido segue para a empresa. Telefone:',"
-  ]
+  ['app/privacidade/page.tsx', 'base="/"', 'base=""']
 ];
 
 const plugin = {
@@ -82,12 +76,15 @@ const juntar = (contents, extra) =>
     jsx: 'automatic',
     plugins: [plugin],
     loader: { '.webp': 'dataurl' },
-    define: { 'process.env.NODE_ENV': '"production"', 'process.env.NEXT_PUBLIC_SITE_URL': '""', 'process.env.VERCEL_PROJECT_PRODUCTION_URL': '""' },
+    define: { 'process.env': '{}', 'process.env.NODE_ENV': '"production"', 'process.env.NEXT_PUBLIC_SITE_URL': '""', 'process.env.VERCEL_PROJECT_PRODUCTION_URL': '""' },
     ...extra
   }).then(r => r.outputFiles[0].text);
 
 const [cliente, servidor] = await Promise.all([
-  juntar("import { hydrateRoot } from 'react-dom/client'; import { Site } from 'site'; hydrateRoot(document.getElementById('raiz')!, <Site />);", { format: 'iife', target: 'es2022' }),
+  juntar("import { hydrateRoot } from 'react-dom/client'; import { Site } from 'site'; hydrateRoot(document.getElementById('raiz')!, <Site />);", {
+    format: 'iife',
+    target: 'es2022'
+  }),
   juntar("import { renderToString } from 'react-dom/server'; import { Site } from 'site'; export const html = renderToString(<Site />);", { format: 'cjs', platform: 'node' })
 ]);
 

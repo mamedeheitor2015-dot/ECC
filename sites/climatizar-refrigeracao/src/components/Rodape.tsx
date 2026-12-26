@@ -1,4 +1,4 @@
-import { empresa, secoes } from '@/content/empresa';
+import { empresa, secoes, whatsappGeral } from '@/content/empresa';
 
 export function Rodape({ base = '' }: { base?: string }) {
   return (
@@ -10,6 +10,9 @@ export function Rodape({ base = '' }: { base?: string }) {
           </p>
           <a href={empresa.telefone.href} className="elo mt-6 inline-block py-1 text-guia font-bold">
             {empresa.telefone.exibicao}
+          </a>
+          <a href={whatsappGeral} target="_blank" rel="noopener noreferrer" className="elo mt-3 block w-fit py-1 font-bold">
+            Chamar no WhatsApp
           </a>
         </div>
         <nav aria-label="Rodapé">

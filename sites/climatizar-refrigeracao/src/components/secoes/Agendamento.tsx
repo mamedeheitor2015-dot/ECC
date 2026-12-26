@@ -1,12 +1,12 @@
 'use client';
 
 import { AnimatePresence, m } from 'motion/react';
-import { CircleCheck, LoaderCircle, Phone, TriangleAlert } from 'lucide-react';
+import { CircleCheck, LoaderCircle, MessageCircle, Phone, TriangleAlert } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useAgenda } from '@/components/Agenda';
-import { empresa } from '@/content/empresa';
+import { empresa, linkWhatsApp } from '@/content/empresa';
 import { aparelhos, SINTOMA_OUTRO, type AparelhoId } from '@/content/sintomas';
-import { formatarTelefone, periodos, validar, type Campo, type Erros, type Pedido } from '@/lib/agendamento';
+import { formatarTelefone, mensagemWhatsApp, periodos, validar, type Campo, type Erros, type Pedido } from '@/lib/agendamento';
 import { molas } from '@/lib/movimento';
 
 const vazio: Pedido = { aparelho: '', sintoma: '', bairro: '', periodo: '', telefone: '' };
@@ -26,11 +26,11 @@ function Erro({ campo, erros }: { campo: Campo; erros: Erros }) {
   ) : null;
 }
 
-export function Agendamento() {
+export function Agendamento({ envioPeloSite }: { envioPeloSite: boolean }) {
   const { escolha } = useAgenda();
   const [dados, setDados] = useState<Pedido>(vazio);
   const [erros, setErros] = useState<Erros>({});
-  const [estado, setEstado] = useState<'livre' | 'enviando' | 'enviado'>('livre');
+  const [estado, setEstado] = useState<'livre' | 'enviando' | 'enviado' | 'whatsapp'>('livre');
   const [falha, setFalha] = useState('');
   const form = useRef<HTMLFormElement>(null);
   const sucesso = useRef<HTMLHeadingElement>(null);
@@ -39,11 +39,11 @@ export function Agendamento() {
     if (!escolha.aparelho) return;
     setDados(d => ({ ...d, aparelho: escolha.aparelho, sintoma: escolha.sintoma }));
     setErros({});
-    setEstado(e => (e === 'enviado' ? 'livre' : e));
+    setEstado(e => (e === 'enviado' || e === 'whatsapp' ? 'livre' : e));
   }, [escolha]);
 
   useEffect(() => {
-    if (estado === 'enviado') sucesso.current?.focus();
+    if (estado === 'enviado' || estado === 'whatsapp') sucesso.current?.focus();
   }, [estado]);
 
   const mudar = (campo: Campo, valor: string) => {
@@ -63,6 +63,11 @@ export function Agendamento() {
     setFalha('');
     const e = validar(dados);
     if (Object.keys(e).length) return apontar(e);
+    const destino = (ev.nativeEvent as SubmitEvent).submitter?.getAttribute('value');
+    if (!envioPeloSite || destino !== 'site') {
+      window.open(linkWhatsApp(mensagemWhatsApp(dados)), '_blank', 'noopener');
+      return setEstado('whatsapp');
+    }
     setEstado('enviando');
     const site = new FormData(ev.currentTarget).get('site');
     try {
@@ -91,7 +96,9 @@ export function Agendamento() {
       <div className="faixa respiro grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 className="text-titulo">Agende seu atendimento</h2>
-          <p className="mt-6 max-w-[38ch] text-guia leading-snug text-geada">Preencha cinco campos. A empresa retorna por telefone para combinar o dia e o horário.</p>
+          <p className="mt-6 max-w-[38ch] text-guia leading-snug text-geada">
+            Preencha cinco campos. O pedido vai para o WhatsApp da empresa, que combina com você o dia e o horário.
+          </p>
           <p className="mt-10 max-w-[38ch] text-brisa">Prefere falar agora? {empresa.horario.texto}:</p>
           <a href={empresa.telefone.href} className="botao botao-coral mt-4 text-[1.0625rem]">
             <Phone className="size-5" aria-hidden="true" />
@@ -100,16 +107,26 @@ export function Agendamento() {
         </div>
 
         <div className="rounded-bloco bg-gelo p-5 text-tinta sm:p-9 lg:p-11">
-          {estado === 'enviado' ? (
+          {estado === 'enviado' || estado === 'whatsapp' ? (
             <m.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={molas.suave} className="flex min-h-[26rem] flex-col justify-center" role="status">
-              <CircleCheck className="size-14 text-corrente" aria-hidden="true" />
+              {estado === 'enviado' ? <CircleCheck className="size-14 text-corrente" aria-hidden="true" /> : <MessageCircle className="size-14 text-corrente" aria-hidden="true" />}
               <h3 ref={sucesso} tabIndex={-1} className="mt-6 text-[clamp(1.9rem,1.4rem+1.6vw,2.75rem)] text-profundo outline-none">
-                Pedido enviado
+                {estado === 'enviado' ? 'Pedido enviado' : 'Falta tocar em enviar no WhatsApp'}
               </h3>
-              <p className="mt-4 max-w-[42ch] text-guia leading-snug">O retorno será feito pelo número {dados.telefone}. O horário só fica marcado depois dessa conversa.</p>
+              <p className="mt-4 max-w-[42ch] text-guia leading-snug">
+                {estado === 'enviado'
+                  ? `O retorno será feito pelo número ${dados.telefone}. O horário só fica marcado depois dessa conversa.`
+                  : 'A mensagem com o seu pedido já está escrita. Envie a conversa para a empresa receber; o horário só fica marcado depois da resposta.'}
+              </p>
+              {estado === 'whatsapp' && (
+                <a href={linkWhatsApp(mensagemWhatsApp(dados))} target="_blank" rel="noopener noreferrer" className="botao botao-azul mt-8 self-start">
+                  <MessageCircle className="size-5" aria-hidden="true" />
+                  Abrir o WhatsApp de novo
+                </a>
+              )}
               <button
                 type="button"
-                className="botao botao-linha mt-8 self-start text-profundo"
+                className="botao botao-linha mt-3 self-start text-profundo"
                 onClick={() => {
                   setDados(vazio);
                   setEstado('livre');
@@ -235,10 +252,16 @@ export function Agendamento() {
                     )}
                   </AnimatePresence>
                 </div>
-                <button type="submit" aria-disabled={estado === 'enviando'} className="botao botao-azul w-full text-[1.0625rem]">
-                  {estado === 'enviando' && <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />}
-                  {estado === 'enviando' ? 'Enviando pedido' : 'Enviar pedido'}
+                <button type="submit" value="whatsapp" className="botao botao-azul w-full text-[1.0625rem]">
+                  <MessageCircle className="size-5" aria-hidden="true" />
+                  Enviar pelo WhatsApp
                 </button>
+                {envioPeloSite && (
+                  <button type="submit" value="site" aria-disabled={estado === 'enviando'} className="botao botao-linha mt-3 w-full text-[1.0625rem] text-profundo">
+                    {estado === 'enviando' && <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />}
+                    {estado === 'enviando' ? 'Enviando pedido' : 'Enviar sem WhatsApp'}
+                  </button>
+                )}
                 <p className="mt-4 text-[0.95rem] text-ardosia">
                   Seus dados são usados só para este atendimento. Veja a{' '}
                   <a href="/privacidade" className="elo font-semibold text-tinta">

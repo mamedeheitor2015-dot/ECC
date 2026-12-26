@@ -62,6 +62,20 @@ export function lerPedido(corpo: unknown): Pedido {
   return { aparelho: texto('aparelho'), sintoma: texto('sintoma'), bairro: texto('bairro'), periodo: texto('periodo'), telefone: texto('telefone') };
 }
 
+/** Mensagem que o visitante envia pelo próprio WhatsApp. */
+export function mensagemWhatsApp(p: Pedido) {
+  const r = descrever(p);
+  return [
+    'Olá! Quero agendar um atendimento.',
+    '',
+    `Aparelho: ${r.aparelho}`,
+    `Sintoma: ${r.sintoma}`,
+    `Bairro: ${r.bairro}`,
+    `Período: ${r.periodo}`,
+    `Telefone: ${r.telefone}`
+  ].join('\n');
+}
+
 /** Pedido já validado, com os rótulos que a empresa vai ler. */
 export function descrever(p: Pedido) {
   const aparelho = p.aparelho as AparelhoId;

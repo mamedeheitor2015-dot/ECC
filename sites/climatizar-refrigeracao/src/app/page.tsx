@@ -14,6 +14,7 @@ import { Servicos } from '@/components/secoes/Servicos';
 import { Persiana } from '@/components/ui/Persiana';
 import { duvidas } from '@/content/duvidas';
 import { empresa, siteUrl } from '@/content/empresa';
+import { temDestino } from '@/lib/envio';
 
 const dadosEstruturados = {
   '@context': 'https://schema.org',
@@ -64,7 +65,7 @@ export default function Pagina() {
           <Atendimento />
           <Cuidados />
           <Duvidas />
-          <Agendamento />
+          <Agendamento envioPeloSite={temDestino()} />
           <Contato />
         </main>
         <Rodape />

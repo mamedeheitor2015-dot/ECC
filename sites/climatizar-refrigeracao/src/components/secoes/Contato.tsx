@@ -1,8 +1,8 @@
 'use client';
 
-import { Check, Copy, MapPin } from 'lucide-react';
+import { Check, Copy, MapPin, MessageCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { empresa, enderecoCompleto } from '@/content/empresa';
+import { empresa, enderecoCompleto, whatsappGeral } from '@/content/empresa';
 import { dentroDoHorario } from '@/lib/horario';
 
 const dias = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
@@ -40,6 +40,10 @@ export function Contato() {
         className="mt-10 block w-fit rounded-md text-[clamp(2.5rem,11.6vw,11.5rem)] leading-none font-extrabold tracking-[-0.065em] whitespace-nowrap text-profundo transition-colors duration-300 hover:text-corrente lg:mt-14"
       >
         {empresa.telefone.exibicao}
+      </a>
+      <a href={whatsappGeral} target="_blank" rel="noopener noreferrer" className="botao botao-coral mt-8 text-[1.0625rem] max-sm:w-full">
+        <MessageCircle className="size-5" aria-hidden="true" />
+        Chamar no WhatsApp
       </a>
 
       <div className="mt-14 grid gap-14 lg:mt-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">

@@ -2,6 +2,7 @@
 export const empresa = {
   nome: 'Climatizar Refrigeração',
   telefone: { exibicao: '(87) 98875-0672', href: 'tel:+5587988750672', e164: '+5587988750672' },
+  whatsapp: '5587988750672',
   endereco: {
     rua: 'R. Gleicimara Alves Pereira, 31',
     bairro: 'João de Deus',
@@ -12,6 +13,10 @@ export const empresa = {
   mapa: 'https://www.google.com/maps/search/?api=1&query=Climatizar+refrigera%C3%A7%C3%A3o+Petrolina&query_place_id=ChIJj2TwkxZkxk0RYz_AtgPgKmo',
   horario: { texto: 'Segunda a sábado, das 7h às 18h', abre: 7, fecha: 18 }
 } as const;
+
+export const linkWhatsApp = (texto: string) => `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(texto)}`;
+
+export const whatsappGeral = linkWhatsApp('Olá! Vim pelo site e quero agendar um atendimento.');
 
 export const enderecoCompleto = `${empresa.endereco.rua}, ${empresa.endereco.bairro}, ${empresa.endereco.cidade}-${empresa.endereco.uf}, CEP ${empresa.endereco.cep}`;
 

@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { test } from 'node:test';
-import { descrever, formatarTelefone, lerPedido, validar } from '../src/lib/agendamento.ts';
-import { EnvioNaoConfigurado, enviarPedido } from '../src/lib/envio.ts';
+import { linkWhatsApp } from '../src/content/empresa.ts';
+import { descrever, formatarTelefone, lerPedido, mensagemWhatsApp, validar } from '../src/lib/agendamento.ts';
+import { EnvioNaoConfigurado, enviarPedido, temDestino } from '../src/lib/envio.ts';
 import { dentroDoHorario } from '../src/lib/horario.ts';
 
 const ok = { aparelho: 'refrigerador', sintoma: 'gel-vaza', bairro: 'Centro', periodo: 'manha', telefone: '(87) 98888-7777' };
@@ -65,4 +66,19 @@ test('envio: webhook e e-mail recebem os dados; falha vira erro', async () => {
   } finally {
     servidor.close();
   }
+});
+
+test('WhatsApp leva o pedido no número da empresa', () => {
+  const u = new URL(linkWhatsApp(mensagemWhatsApp(ok)));
+  assert.equal(u.origin + u.pathname, 'https://wa.me/5587988750672');
+  assert.equal(
+    u.searchParams.get('text'),
+    'Olá! Quero agendar um atendimento.\n\nAparelho: Refrigerador\nSintoma: Vaza água\nBairro: Centro\nPeríodo: Manhã, das 7h às 12h\nTelefone: (87) 98888-7777'
+  );
+});
+
+test('envio pelo site só aparece com destino completo', () => {
+  assert.equal(temDestino({}), false);
+  assert.equal(temDestino({ RESEND_API_KEY: 'k' }), false);
+  assert.equal(temDestino({ AGENDAMENTO_WEBHOOK_URL: 'https://exemplo.com' }), true);
 });

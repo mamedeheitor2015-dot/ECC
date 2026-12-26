@@ -6,8 +6,8 @@ import { useRolagem } from '@/lib/movimento';
 type Montar = Parameters<typeof useRolagem>[1];
 
 const passos = [
-  { t: 'Você conta o problema', d: 'Ligue ou envie o formulário com aparelho, sintoma, bairro e período.' },
-  { t: 'O horário é combinado', d: 'O retorno é por telefone. A visita só fica marcada depois dessa conversa.' },
+  { t: 'Você conta o problema', d: 'Ligue, chame no WhatsApp ou envie o formulário com aparelho, sintoma, bairro e período.' },
+  { t: 'O horário é combinado', d: 'A conversa é por telefone ou WhatsApp. A visita só fica marcada depois dessa conversa.' },
   { t: 'O aparelho é avaliado', d: 'O técnico verifica o equipamento e identifica a causa do defeito.' },
   { t: 'Você decide o conserto', d: 'Peça o orçamento por escrito e autorize o serviço só depois de tirar as dúvidas.' }
 ];

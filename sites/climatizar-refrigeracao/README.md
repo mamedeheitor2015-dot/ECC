@@ -19,16 +19,15 @@ Requer Node.js 20.9 ou mais novo (22.6 ou mais novo para `npm test`).
 1. Na hospedagem, aponte a raiz do projeto para `sites/climatizar-refrigeracao`. O formulário precisa de um servidor Node.js, então exportação estática não serve.
 2. Defina as variáveis de `.env.example`:
    - `NEXT_PUBLIC_SITE_URL`: endereço final do site. É lida no build e alimenta canonical, sitemap e imagem de compartilhamento.
-   - Destino dos pedidos: e-mail pelo Resend, webhook, ou os dois.
+   - Opcional, para receber pedidos sem WhatsApp: e-mail pelo Resend, webhook, ou os dois. Também é lido no build.
 3. Faça um novo build e envie um pedido de teste pelo formulário.
 
-Sem destino configurado, o formulário mostra um erro e indica o telefone. Ele nunca confirma um pedido que não foi entregue.
+O formulário abre o WhatsApp da empresa com a mensagem pronta, sem configuração. Com um destino definido, aparece também o botão "Enviar sem WhatsApp".
 
 ## Confirmar com a empresa antes de publicar
 
 - Atende casas e comércios, e só refrigerador e ar-condicionado.
 - A ordem do atendimento descrita no site: contato, horário por telefone, avaliação, orçamento.
-- O retorno dos pedidos do formulário é feito por telefone.
 - A divisão dos períodos: manhã das 7h às 12h, tarde das 12h às 18h.
 - O texto da política de privacidade, em `src/app/privacidade/page.tsx`.
 
@@ -36,7 +35,7 @@ Sem destino configurado, o formulário mostra um erro e indica o telefone. Ele n
 
 | O quê | Arquivo |
 | --- | --- |
-| Telefone, endereço, horário | `src/content/empresa.ts` |
+| Telefone, WhatsApp, endereço, horário | `src/content/empresa.ts` |
 | Sintomas, causas e verificações | `src/content/sintomas.ts` |
 | Textos das peças do split | `src/content/pecas.ts` |
 | Dúvidas (também alimentam o SEO) | `src/content/duvidas.ts` |
@@ -57,4 +56,4 @@ Para abrir a cena em qualquer máquina, use `/?cena=3d`. Depois de mudar o model
 npm run build && node scripts/gerar-arquivo-unico.mjs climatizar.html
 ```
 
-Gera um HTML com o site inteiro, que abre sem servidor e sem internet. O formulário valida os campos, mas avisa que nada foi enviado. Para publicar, use o projeto Next.js.
+Gera um HTML com o site inteiro, que abre sem servidor e sem internet. O formulário envia pelo WhatsApp. Para publicar, use o projeto Next.js.

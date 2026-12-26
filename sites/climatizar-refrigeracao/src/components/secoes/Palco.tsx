@@ -1,13 +1,13 @@
 'use client';
 
 import { AnimatePresence, m } from 'motion/react';
-import { CalendarDays, Phone } from 'lucide-react';
+import { MessageCircle, Phone } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { EloAgendar } from '@/components/Agenda';
 import { criarControle } from '@/components/cena/controle';
-import { empresa } from '@/content/empresa';
+import { empresa, whatsappGeral } from '@/content/empresa';
 import { pecas, type PecaId } from '@/content/pecas';
 import { carregarGsap, molas } from '@/lib/movimento';
 import posterAberto from '../../../public/cena/aberto.webp';
@@ -194,21 +194,23 @@ export function Palco() {
                   </span>
                 </span>
               </h1>
-              <div className="mt-4 flex flex-col gap-4 lg:mt-9 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+              <div className="mt-4 flex flex-col gap-4 lg:mt-9 lg:gap-6 xl:flex-row xl:items-center xl:justify-between xl:gap-12">
                 <p className="max-w-[34rem] text-[1.0625rem] leading-snug text-geada lg:text-guia">
                   Conserto de refrigeradores e <span className="whitespace-nowrap">ar-condicionado</span> em Petrolina, para casas e comércios.{' '}
                   {empresa.horario.texto.replace('7h às 18h', '7h\u00a0às\u00a018h')}.
                 </p>
-                <div className="flex flex-col gap-1 sm:flex-row sm:gap-3 lg:shrink-0">
-                  <a href={empresa.telefone.href} className="botao botao-coral text-[1.0625rem]">
+                <div className="grid grid-cols-2 gap-x-2.5 gap-y-1 sm:flex sm:items-center sm:gap-3 xl:shrink-0">
+                  <a href={empresa.telefone.href} aria-label={`Ligar ${empresa.telefone.exibicao}`} className="botao botao-coral text-[1.0625rem] max-sm:px-3">
                     <Phone className="size-5" aria-hidden="true" />
-                    Ligar {empresa.telefone.exibicao}
+                    <span>
+                      Ligar <span className="max-sm:hidden">{empresa.telefone.exibicao}</span>
+                    </span>
                   </a>
-                  <a
-                    href="#agendamento"
-                    className="botao text-[1.0625rem] hover:bg-gelo/12 max-sm:min-h-11 max-sm:py-1 max-sm:underline max-sm:underline-offset-4 sm:shadow-[inset_0_0_0_2px_currentColor]"
-                  >
-                    <CalendarDays className="size-5" aria-hidden="true" />
+                  <a href={whatsappGeral} target="_blank" rel="noopener noreferrer" className="botao botao-linha text-[1.0625rem] max-sm:px-3">
+                    <MessageCircle className="size-5" aria-hidden="true" />
+                    WhatsApp
+                  </a>
+                  <a href="#agendamento" className="botao elo px-3 text-[1.0625rem] max-sm:col-span-2 max-sm:min-h-11 max-sm:py-1">
                     Agendar pelo site
                   </a>
                 </div>
