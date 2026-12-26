@@ -216,6 +216,26 @@ if (
   passed++;
 else failed++;
 
+if (
+  test('skips only the vendored hallmark detector files, not the rest of the skill', () => {
+    const root = makeTempRoot('ecc-unicode-vendored-');
+    const skillDir = path.join(root, '.claude', 'skills', 'hallmark');
+    fs.mkdirSync(path.join(skillDir, 'scripts'), { recursive: true });
+    for (const name of ['refcheck.mjs', 'sloplint.mjs']) {
+      fs.writeFileSync(path.join(skillDir, 'scripts', name), `const re = /${rocketEmoji}/u;\n`);
+    }
+    const skipped = runCheck(root);
+    assert.strictEqual(skipped.status, 0, skipped.stdout + skipped.stderr);
+
+    fs.writeFileSync(path.join(skillDir, 'SKILL.md'), `hidden${zeroWidthSpace}text\n`);
+    const scanned = runCheck(root);
+    assert.notStrictEqual(scanned.status, 0, scanned.stdout + scanned.stderr);
+    assert.match(scanned.stderr, /SKILL\.md.*dangerous-invisible U\+200B/);
+  })
+)
+  passed++;
+else failed++;
+
 console.log(`\nPassed: ${passed}`);
 console.log(`Failed: ${failed}`);
 process.exit(failed > 0 ? 1 : 0);

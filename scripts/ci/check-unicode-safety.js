@@ -56,6 +56,14 @@ const writeModeSkip = new Set([
   path.normalize('tests/scripts/check-unicode-safety.test.js'),
 ]);
 
+// Vendored third-party files whose emoji/arrow detection regexes contain the
+// very characters this check rejects. Exact paths only, so the rest of each
+// vendored skill (including its prompts) is still scanned.
+const vendoredDetectorFiles = new Set([
+  path.normalize('.claude/skills/hallmark/scripts/refcheck.mjs'),
+  path.normalize('.claude/skills/hallmark/scripts/sloplint.mjs'),
+]);
+
 const emojiRe = /(?:\p{Extended_Pictographic}|\p{Regional_Indicator})/gu;
 const allowedSymbolCodePoints = new Set([
   0x00A9,
@@ -223,6 +231,7 @@ const violations = [];
 
 for (const filePath of listFiles(repoRoot)) {
   const relativePath = path.relative(repoRoot, filePath);
+  if (vendoredDetectorFiles.has(relativePath)) continue;
   let text;
   try {
     text = fs.readFileSync(filePath, 'utf8');
