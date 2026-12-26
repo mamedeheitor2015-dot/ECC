@@ -50,3 +50,11 @@ A cor é temperatura. Coral `#ff6a55` marca calor, defeito e a ação de ligar. 
 A cena 3D só carrega no primeiro gesto do visitante ou 3,5 segundos depois da página pronta. Movimento reduzido, economia de dados, pouca memória e celular deitado recebem uma versão estática. Se o aparelho não acompanhar, a cena dá lugar às imagens.
 
 Para abrir a cena em qualquer máquina, use `/?cena=3d`. Depois de mudar o modelo, a luz ou o enquadramento, rode `scripts/gerar-posters.mjs` para atualizar as imagens estáticas e a de compartilhamento.
+
+## Prévia em arquivo único
+
+```bash
+npm run build && node scripts/gerar-arquivo-unico.mjs climatizar.html
+```
+
+Gera um HTML com o site inteiro, que abre sem servidor e sem internet. O formulário valida os campos, mas avisa que nada foi enviado. Para publicar, use o projeto Next.js.
