@@ -1,0 +1,33 @@
+{
+  "name": "fonseca-metalurgica",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "preview": "npx --yes serve@14 out",
+    "test": "node --test tests/whatsapp.test.ts"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "0.182.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/source-sans-3": "^6.0.0",
+    "@fontsource/barlow-condensed": "^6.0.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "~0.182.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.9"
+  }
+}

@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-aco: #10151f;
+  --color-aco-2: #1b2331;
+  --color-cal: #f4f5f2;
+  --color-azul: #12358f;
+  --color-azul-2: #0c2566;
+  --color-zinco: #c9d0d8;
+  --color-zinco-2: #aab4bf;
+  --color-brasa: #ff6a2b;
+  --color-brasa-2: #c4430d;
+  --color-grafite: #46505f;
+  --radius-*: initial;
+  --font-titulo: var(--fonte-titulo), "Arial Narrow", sans-serif;
+  --font-texto: var(--fonte-texto), system-ui, sans-serif;
+  --text-heroi: clamp(3.25rem, 1.9rem + 5.6vw, 7.5rem);
+  --text-heroi--line-height: 0.9;
+  --text-titulo: clamp(2.6rem, 1.75rem + 3.7vw, 6rem);
+  --text-titulo--line-height: 0.94;
+  --text-subtitulo: clamp(1.7rem, 1.4rem + 1.2vw, 2.6rem);
+  --text-subtitulo--line-height: 1.02;
+  --text-corpo: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+  --text-corpo--line-height: 1.55;
+  --text-nota: 0.9375rem;
+  --text-nota--line-height: 1.45;
+  --spacing-secao: clamp(5rem, 3rem + 6vw, 9.5rem);
+  --ease-mecanico: cubic-bezier(0.3, 0, 0.1, 1);
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html { background: var(--color-aco); -webkit-font-smoothing: antialiased; scroll-padding-top: 5.5rem; }
+  body { font-family: var(--font-texto); font-size: var(--text-corpo); line-height: var(--text-corpo--line-height); color: var(--color-aco); background: var(--color-cal); overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-titulo); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  button { cursor: pointer; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 3px solid var(--foco, var(--color-azul)); outline-offset: 3px; }
+  ::selection { background: var(--color-azul); color: var(--color-cal); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+}
+
+@utility moldura { width: 100%; max-width: 95rem; margin-inline: auto; padding-inline: 1.25rem; @variant md { padding-inline: 2.5rem; } @variant xl { padding-inline: 4rem; } }
+@utility grade { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; }
+@utility escuro { background: var(--color-aco); color: var(--color-cal); --foco: var(--color-cal); }
+
+/* Emenda de chapa dobrada: a aba pega luz em cima e faz sombra embaixo. */
+@utility dobra {
+  position: relative;
+  &::before { content: ""; position: absolute; inset: 0 0 auto; height: 10px; pointer-events: none; z-index: 2;
+    background: linear-gradient(rgb(255 255 255 / 0.34) 0 1px, rgb(255 255 255 / 0.1) 1px 5px, rgb(0 0 0 / 0.2) 5px 6px, rgb(0 0 0 / 0)); }
+}
+
+@layer components {
+  .botao { --degrau: 4px; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; min-height: 3.25rem; padding: 0.75rem 1.375rem;
+    font-family: var(--font-titulo); font-weight: 600; font-size: 1.3125rem; line-height: 1.05; text-align: center;
+    background: var(--fundo); color: var(--tinta); box-shadow: 0 var(--degrau) 0 var(--lado);
+    transition: transform 180ms var(--ease-mecanico), box-shadow 180ms var(--ease-mecanico); }
+  .botao:hover { transform: translateY(2px); box-shadow: 0 calc(var(--degrau) - 2px) 0 var(--lado); }
+  .botao:active { transform: translateY(4px); box-shadow: 0 0 0 var(--lado); }
+  .botao-brasa { --fundo: var(--color-brasa); --tinta: var(--color-aco); --lado: var(--color-brasa-2); }
+  .botao-azul { --fundo: var(--color-azul); --tinta: var(--color-cal); --lado: #081a49; }
+  .botao-zinco { --fundo: var(--color-zinco); --tinta: var(--color-aco); --lado: #7f8b98; }
+  .botao-aco { --fundo: var(--color-aco); --tinta: var(--color-cal); --lado: #4a5566; }
+  .elo { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.28em; transition: text-decoration-thickness 180ms; }
+  .elo:hover { text-decoration-thickness: 4px; }
+  .campo { width: 100%; min-height: 3.5rem; padding: 0.8rem 1rem; background: #fff; border: 2px solid var(--color-grafite); font-size: 1.125rem; }
+  .campo:hover { border-color: var(--color-azul); }
+  .campo[aria-invalid="true"] { border-width: 4px; border-color: #a3260b; }
+}
+
+/* 99% de propósito: com fundo 100% opaco, o Chromium descarta a faixa errada do canvas que passa por baixo. */
+.cabecalho, .sobre-cena { background: rgb(16 21 31 / 0.99); color: var(--color-cal); --foco: var(--color-cal); }
+
+/* Cordão de solda: escamas sobrepostas, quentes só na ponta. */
+.cordao { position: absolute; inset: auto 0 -4px; height: 8px; pointer-events: none; }
+.cordao-metal { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0);
+  background: radial-gradient(circle at 2px 50%, transparent 5px, #6f7a88 5.4px 6.2px, transparent 6.6px) 0 0 / 7px 8px, linear-gradient(#e9edf2, #97a3b0 60%, #5c6674); }
+.cordao-calor { position: absolute; top: 0; bottom: 0; right: calc(100% - var(--p, 0%)); width: 110px; background: linear-gradient(90deg, transparent, rgb(255 106 43 / 0.85)); mix-blend-mode: multiply; }
+.cordao-ponta { position: absolute; top: 50%; left: var(--p, 0%); width: 9px; height: 9px; margin: -4.5px; background: #fff3ea; border-radius: 50%; box-shadow: 0 0 8px 3px var(--color-brasa); }
+
+/* ---------- Hero ---------- */
+.hero-palco { position: relative; height: 100svh; min-height: 36rem; overflow: hidden; }
+.hero-camada { position: absolute; inset: 0; }
+.hero-camada img { width: 100%; height: 100%; object-fit: cover; }
+.hero-veu { background: linear-gradient(0deg, rgb(16 21 31 / 0.94) 12%, rgb(16 21 31 / 0.72) 45%, rgb(16 21 31 / 0) 72%); }
+.hero-porta { pointer-events: none; will-change: transform; }
+.hero-soleira { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-porta { animation: subir 1.7s cubic-bezier(0.55, 0, 0.2, 1) 0.45s both; }
+}
+@keyframes subir { to { transform: translateY(-102%); visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .hero-porta, .hero-tela { display: none; } }
+
+/* Só o computador amarra a porta à rolagem. */
+@media (min-width: 1024px) and (min-aspect-ratio: 4/3) {
+  .hero-veu { background: linear-gradient(90deg, rgb(16 21 31 / 0.9) 8%, rgb(16 21 31 / 0.62) 40%, rgb(16 21 31 / 0) 66%), linear-gradient(0deg, rgb(16 21 31 / 0.6), transparent 40%); }
+}
+@media (min-width: 1024px) and (min-aspect-ratio: 4/3) and (prefers-reduced-motion: no-preference) {
+  .hero { height: 250svh; }
+  .hero-palco { position: sticky; top: 0; }
+  .hero-porta { animation: none; transform: translateY(calc(var(--porta, 0) * -102%)); transition: opacity 0.5s; }
+  .hero-soleira { display: flex; opacity: calc(1 - var(--porta, 0) * 9); translate: 0 calc(var(--porta, 0) * 300%); }
+}
+
+/* Estrutura: no computador a cena fica parada enquanto as peças encaixam. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .estrutura { height: 260svh; }
+  .estrutura-palco { position: sticky; top: 0; height: 100svh; min-height: 42rem; }
+}
+
+/* Troca de imagem do seletor: desce como porta. */
+.painel-imagem { clip-path: inset(0 0 100% 0); transition: clip-path 620ms var(--ease-mecanico), visibility 0s 620ms; visibility: hidden; }
+.painel-imagem[data-ativo="true"] { clip-path: inset(0); visibility: visible; transition: clip-path 620ms var(--ease-mecanico); z-index: 1; }
+
+.borda-suave { mask-image: linear-gradient(transparent, #000 9%, #000 94%, transparent); }
+
+/* Diagramas dos sinais: mexem quando o sinal está escolhido. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-escolhido="true"] .g-barulho { animation: tremer 0.16s steps(2) infinite; }
+  [data-escolhido="true"] .g-trava { animation: travar 2.6s infinite; }
+  [data-escolhido="true"] .g-controle { animation: falhar 1.5s steps(1) infinite; }
+  [data-escolhido="true"] .g-controle:nth-of-type(2) { animation-delay: 0.18s; }
+  [data-escolhido="true"] .g-ferrugem { animation: corroer 2.6s ease-in-out infinite alternate; }
+}
+@keyframes tremer { from { transform: translateY(-1.5px) } to { transform: translateY(1.5px) } }
+@keyframes travar { 0%, 100% { transform: none } 22%, 30% { transform: translateX(9px) } 34% { transform: translateX(6px) } 40%, 52% { transform: translateX(10px) } 80% { transform: translateX(22px) } }
+@keyframes falhar { 0%, 30% { opacity: 1 } 31%, 44% { opacity: .15 } 45%, 52% { opacity: 1 } 53%, 100% { opacity: .15 } }
+@keyframes corroer { from { stroke-dasharray: 60 0 } to { stroke-dasharray: 7 5 } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
