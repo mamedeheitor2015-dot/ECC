@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Registro do formulário de orçamento</title>
+  </head>
+  <body>
+    <!-- Lido pela Netlify no deploy para registrar o formulário. Os nomes devem ser iguais aos de src/lib/orcamento.ts. -->
+    <form name="orcamento" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="site" hidden>
+      <input type="hidden" name="form-name" value="orcamento" />
+      <input name="tipo" />
+      <input name="largura" />
+      <input name="comprimento" />
+      <input name="altura" />
+      <input name="cidade" />
+      <input name="telefone" type="tel" />
+      <input name="anexo" type="file" />
+      <input name="site" />
+    </form>
+  </body>
+</html>

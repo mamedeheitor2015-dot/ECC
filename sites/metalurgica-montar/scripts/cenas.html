@@ -1,0 +1,102 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:transparent}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/":"/node_modules/three/"}}</script>
+<script type="module">
+// Modelos ilustrativos das seções de serviços, em axonometria e com o mesmo aço da cena principal.
+import * as T from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+
+const aco = new T.MeshStandardMaterial({ color: '#7d8992', metalness: .72, roughness: .36 });
+const acoEscuro = new T.MeshStandardMaterial({ color: '#39424a', metalness: .7, roughness: .4 });
+const zarcao = new T.MeshStandardMaterial({ color: '#e84c08', metalness: .25, roughness: .42 });
+const concreto = new T.MeshStandardMaterial({ color: '#8f9391', roughness: .95 });
+const solda = new T.MeshStandardMaterial({ color: '#aab2b8', metalness: .85, roughness: .5 });
+
+const caixa = (w, h, d, m, x = 0, y = 0, z = 0) => { const o = new T.Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(w, h, d) * .08), m); o.position.set(x, y, z); return o; };
+const barra = (a, b, s, m) => { const A = new T.Vector3(...a), B = new T.Vector3(...b), d = B.clone().sub(A); const o = new T.Mesh(new T.BoxGeometry(s, d.length(), s), m); o.position.copy(A).add(B).multiplyScalar(.5); o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); return o; };
+function perfil(alt, larg, comp, m, ta = .045, tm = .07) {
+  const g = new T.Group();
+  g.add(caixa(larg, tm, comp, m, 0, alt / 2 - tm / 2), caixa(larg, tm, comp, m, 0, -alt / 2 + tm / 2), caixa(ta, alt - tm * 2 + .01, comp, m));
+  return g;
+}
+function parafuso(m, x, y, z, r = .055, h = .2) {
+  const g = new T.Group();
+  const c = (rt, hh, seg, yy) => { const o = new T.Mesh(new T.CylinderGeometry(rt, rt, hh, seg), m); o.position.y = yy; return o; };
+  g.add(c(r * 2, .018, 32, .009), c(r * 1.75, r * 1.5, 6, .018 + r * .75), c(r * .85, h, 24, h / 2));
+  g.position.set(x, y, z); return g;
+}
+
+const cenas = {
+  ligacao() {
+    const g = new T.Group();
+    g.add(caixa(2.5, 1.1, 2.5, concreto, 0, -.62));
+    g.add(caixa(1.62, .09, 1.62, zarcao, 0, -.02));
+    const p = perfil(.92, .84, 3.6, aco); p.rotation.set(-Math.PI / 2, 0, 0); p.position.y = 1.82; g.add(p);
+    for (const x of [-.63, .63]) for (const z of [-.63, .63]) g.add(parafuso(acoEscuro, x, .025, z, .062, .26));
+    const tri = new T.Shape(); tri.moveTo(0, 0); tri.lineTo(.36, 0); tri.lineTo(.36, .06); tri.lineTo(.07, .62); tri.lineTo(0, .62);
+    const geo = new T.ExtrudeGeometry(tri, { depth: .05, bevelEnabled: false });
+    for (const s of [1, -1]) { const o = new T.Mesh(geo, aco); o.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; o.position.set(s * .025, .025, s * .46); g.add(o); }
+    return { fixo: g, vista: [38, 26], alt: 4.1, alvo: [0, .55, 0], w: 1500, h: 1500, pontos: { pilar: [.42, 1.55, .46], enrijecedor: [0, .36, .72], placa: [.81, 0, .2], chumbador: [.63, .16, -.63], bloco: [1.25, -.7, .5] } };
+  },
+  viga() {
+    const g = new T.Group();
+    const v = perfil(1.1, .72, 9, aco, .06, .09); g.add(v);
+    const ch = new T.Shape(); ch.moveTo(-.46, -.68); ch.lineTo(.46, -.68); ch.lineTo(.46, .68); ch.lineTo(-.46, .68); ch.closePath();
+    for (const x of [-.27, .27]) for (const y of [-.36, 0, .36]) { const f = new T.Path(); f.absarc(x, y, .06, 0, Math.PI * 2, true); ch.holes.push(f); }
+    const pl = new T.Mesh(new T.ExtrudeGeometry(ch, { depth: .09, bevelEnabled: true, bevelSize: .008, bevelThickness: .008, bevelSegments: 2, curveSegments: 32 }), zarcao); pl.position.z = 4.5; g.add(pl);
+    for (const z of [-2.6, .2, 2.9]) for (const s of [-1, 1]) g.add(caixa(.33, .92, .06, aco, s * .195, 0, z));
+    for (const s of [-1, 1]) for (let i = 0; i < 46; i++) { const c = new T.Mesh(new T.SphereGeometry(.035, 10, 8), solda); c.position.set(s * .045, -.44 + i * .0195, 4.48); c.scale.set(1, .5, 1); g.add(c); }
+    for (const z of [-3.4, 2]) g.add(caixa(1.5, .16, .22, acoEscuro, 0, -.64, z), caixa(.16, .7, .16, acoEscuro, -.6, -1.05, z), caixa(.16, .7, .16, acoEscuro, .6, -1.05, z));
+    return { fixo: g, vista: [58, 17], alt: 3.9, alvo: [0, -.1, 0], w: 2400, h: 1080, pontos: { a: [.045, -.44, 4.48], b: [.045, .44, 4.48] } };
+  },
+  icamento() {
+    const fixo = new T.Group(), movel = new T.Group();
+    for (const s of [-1, 1]) {
+      fixo.add(caixa(1.3, .8, 1.3, concreto, s * 5, -.4), caixa(.8, .08, .8, aco, s * 5, .04));
+      const p = perfil(.44, .4, 4.6, aco, .05, .06); p.rotation.set(-Math.PI / 2, 0, Math.PI / 2, 'YXZ'); p.position.set(s * 5, 2.35, 0); fixo.add(p);
+      fixo.add(caixa(.62, .06, .62, aco, s * 5, 4.68));
+    }
+    const y0 = 4.82, top = (x) => 6.7 - Math.abs(x) / 5 * 1.1, n = 8, B = (a, b, s) => movel.add(barra(a, b, s, zarcao));
+    B([-5.1, y0, 0], [5.1, y0, 0], .17); B([-5.1, top(5), 0], [0, 6.7, 0], .17); B([0, 6.7, 0], [5.1, top(5), 0], .17);
+    for (let i = 0; i <= n; i++) { const x = -5 + i * 10 / n; B([x, y0, 0], [x, top(x), 0], .1); if (i < n) { const x1 = x + 10 / n; i < n / 2 ? B([x, top(x), 0], [x1, y0, 0], .1) : B([x, y0, 0], [x1, top(x1), 0], .1); } }
+    for (const s of [-1, 1]) movel.add(barra([s * 2.5, top(2.5), 0], [0, 9.3, 0], .035, acoEscuro));
+    movel.add(caixa(.34, .5, .3, acoEscuro, 0, 9.5), barra([0, 9.7, 0], [0, 16, 0], .05, acoEscuro));
+    return { fixo, movel, vista: [24, 14], alt: 13.2, alvo: [0, 5.2, 0], w: 1500, h: 1500, pontos: { o: [0, 0, 0], fim: [0, 3, 0] } };
+  },
+  portao() {
+    const fixo = new T.Group(), movel = new T.Group();
+    for (const x of [-3.1, 3.1]) fixo.add(caixa(.24, 3.3, .24, aco, x, 1.55));
+    fixo.add(caixa(12.6, .1, .2, aco, 3.1, -.1), caixa(.2, 3.1, .2, aco, 9.2, 1.45));
+    const L = 6.1, H = 2.6;
+    for (const y of [.14, H]) movel.add(caixa(L, .13, .1, zarcao, 0, y));
+    movel.add(caixa(L, .09, .08, zarcao, 0, .82));
+    for (const x of [-L / 2 + .06, L / 2 - .06]) movel.add(caixa(.13, H, .1, zarcao, x, H / 2 + .07));
+    for (let i = 1; i < 24; i++) movel.add(caixa(.045, H - .1, .045, zarcao, -L / 2 + i * L / 24, H / 2 + .07));
+    movel.position.z = .22;
+    return { fixo, movel, vista: [-24, 13], alt: 6.4, alvo: [3.1, 1.2, 0], w: 2400, h: 1150, pontos: { o: [0, 0, 0], fim: [6, 0, 0] } };
+  },
+};
+
+window.renderizar = (nome, camada) => {
+  const c = cenas[nome]();
+  const r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  r.setSize(c.w, c.h, false); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap;
+  r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = .92;
+  const cena = new T.Scene();
+  cena.environment = new T.PMREMGenerator(r).fromScene(new RoomEnvironment(), .03).texture; cena.environmentIntensity = .7;
+  const sol = new T.DirectionalLight('#fff2e4', 2.7); sol.position.set(-7, 13, 11); sol.castShadow = true;
+  sol.shadow.mapSize.set(4096, 4096); Object.assign(sol.shadow.camera, { left: -12, right: 12, top: 14, bottom: -8, far: 50 }); sol.shadow.bias = -.0004; sol.shadow.normalBias = .02;
+  cena.add(sol, new T.HemisphereLight('#e4eef5', '#6b6258', .7));
+  const outra = camada === 'movel' ? c.fixo : c.movel;
+  cena.add(camada === 'movel' ? c.movel : c.fixo);
+  void outra;
+  cena.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+  const asp = c.w / c.h, cam = new T.OrthographicCamera(-c.alt * asp / 2, c.alt * asp / 2, c.alt / 2, -c.alt / 2, .1, 100);
+  const [az, el] = c.vista.map((g) => g * Math.PI / 180), alvo = new T.Vector3(...c.alvo);
+  cam.position.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(40).add(alvo); cam.lookAt(alvo); cam.updateMatrixWorld();
+  r.render(cena, cam);
+  const pontos = Object.fromEntries(Object.entries(c.pontos).map(([k, p]) => { const v = new T.Vector3(...p).project(cam); return [k, [+(50 + v.x * 50).toFixed(1), +(50 - v.y * 50).toFixed(1)]]; }));
+  return { png: r.domElement.toDataURL('image/png'), pontos };
+};
+window.pronto = true;
+</script>
