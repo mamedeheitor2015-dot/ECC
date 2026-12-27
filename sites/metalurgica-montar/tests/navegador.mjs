@@ -108,9 +108,10 @@ const testes = {
     assert.ok(await p.getByText('Leva o peso da cobertura').isVisible());
     await p.waitForTimeout(800);
     // Clique direto no modelo: varre pontos sobre o galpão até acertar outra peça.
+    const topoPalco = await p.evaluate(() => document.querySelector('.palco-fixo').getBoundingClientRect().top);
     let achou = '';
-    for (const [x, y] of [[1000, 560], [1035, 640], [1035, 700], [1100, 600], [900, 520], [860, 500]]) {
-      await p.mouse.click(x, y);
+    for (const [x, y] of [[1062, 600], [1062, 710], [1150, 400], [1200, 420]]) {
+      await p.mouse.click(x, y + topoPalco);
       achou = await p.locator('.etapa-ativa [aria-live] .titulo-3').textContent({ timeout: 1000 }).catch(() => '');
       if (achou) break;
     }

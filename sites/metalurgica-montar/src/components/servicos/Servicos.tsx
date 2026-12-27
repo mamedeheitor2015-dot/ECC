@@ -132,7 +132,7 @@ export function Servicos() {
 
       <div data-tom="claro" className="s-montagem overflow-hidden bg-chapa">
         <div className="conteudo grid gap-6 pt-20 md:grid-cols-12 md:pt-0">
-          <div className="relative max-md:order-2 md:col-span-8 md:-ml-[6%]">
+          <div className="relative overflow-hidden max-md:order-2 md:col-span-8 md:-ml-[6%]">
             <Imagem nome="icamento-fixo" w={1500} h={1500} sizes="(min-width: 48rem) 66vw, 92vw" alt="Ilustração de uma treliça sendo descida por cabos sobre dois pilares" />
             <Imagem nome="icamento-movel" w={1500} h={1500} sizes="(min-width: 48rem) 66vw, 92vw" alt="" className="icada absolute inset-0" />
           </div>
