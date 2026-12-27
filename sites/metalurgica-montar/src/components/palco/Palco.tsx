@@ -217,7 +217,7 @@ export function Palco({ hero, desenhos, desenhosPecas, desenhoPecas }: Props) {
           </article>
         </div>
 
-        <p className="nota-modelo so-3d absolute right-[var(--margem)] top-[calc(var(--topo)+0.75rem)] text-sm text-aco-claro">Modelo ilustrativo, não é obra executada</p>
+        <p className="nota-modelo so-3d absolute right-[var(--margem)] top-[calc(var(--topo)+0.6rem)] bg-grafite/85 px-2 py-0.5 text-sm text-aco-claro">Modelo ilustrativo, não é obra executada</p>
 
         <nav className="regua-etapas absolute inset-x-0 bottom-0 grid-cols-6 gap-1 px-[var(--margem)] pb-3" aria-label="Etapas da montagem">
           {rotulos.map((r, i) => (

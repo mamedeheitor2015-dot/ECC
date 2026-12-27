@@ -15,7 +15,7 @@ export const quadros: Quadro[] = [
   { az: 52, el: 27, dist: 56, alvo: [0, -0.4, 0] },
   { az: 30, el: 9, dist: 58, alvo: [0, 4, 0] },
   { az: 14, el: 5, dist: 58, alvo: [0, 4.6, 0] },
-  { az: 46, el: 24, dist: 66, alvo: [0, 4.4, 0] },
+  { az: 46, el: 24, dist: 68, alvo: [0, 2.8, 0] },
   { az: 32, el: 12, dist: 70, alvo: [0, 4.4, 0] },
 ];
 
