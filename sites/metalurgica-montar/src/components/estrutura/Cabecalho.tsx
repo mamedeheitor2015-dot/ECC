@@ -16,13 +16,11 @@ export function Cabecalho({ base = '' }: { base?: string }) {
   const fita = useRef<HTMLSpanElement>(null);
   const [tom, setTom] = useState('claro');
   const [ativo, setAtivo] = useState('');
-  const [barra, setBarra] = useState(false);
 
   useEffect(() => {
     let pedido = 0;
     const alvos = [...navegacao.map((n) => n.href), '#orcamento'].map((h) => document.querySelector<HTMLElement>(h)).filter((n) => n !== null);
     const palco = document.querySelector<HTMLElement>('#inicio');
-    const orcamento = document.querySelector<HTMLElement>('#orcamento');
     const ler = () => {
       pedido = 0;
       const total = document.documentElement.scrollHeight - window.innerHeight;
@@ -32,7 +30,6 @@ export function Cabecalho({ base = '' }: { base?: string }) {
       if (sob) setTom(sob.dataset.tom!);
       const meio = window.innerHeight * 0.4;
       setAtivo(alvos.map((n) => ({ id: n.id, topo: n.getBoundingClientRect().top })).filter((n) => n.topo <= meio).sort((a, b) => a.topo - b.topo).at(-1)?.id ?? '');
-      setBarra(!!palco && !!orcamento && palco.getBoundingClientRect().bottom < window.innerHeight * 0.5 && orcamento.getBoundingClientRect().top > window.innerHeight * 0.7);
     };
     const aoRolar = () => { pedido ||= requestAnimationFrame(ler); };
     ler();
@@ -69,7 +66,10 @@ export function Cabecalho({ base = '' }: { base?: string }) {
             })}
             <a href={`${base}#orcamento`} className={`botao ml-3 !min-h-11 !py-2 ${tom === 'zarcao' ? 'bg-grafite text-nevoa before:bg-grafite-3' : 'botao-principal'}`}>Pedir orçamento</a>
           </nav>
-          <button type="button" onClick={() => menu.current?.showModal()} className="-mr-2 grid size-12 place-items-center lg:hidden" aria-label="Abrir menu" aria-haspopup="dialog"><Menu size={28} aria-hidden /></button>
+          <div className="flex items-center gap-2 lg:hidden">
+            <a href={`${base}#orcamento`} className={`botao !min-h-11 !px-4 !py-2 !text-[0.95rem] ${tom === 'zarcao' ? 'bg-grafite text-nevoa before:bg-grafite-3' : 'botao-principal'}`}>Orçamento</a>
+            <button type="button" onClick={() => menu.current?.showModal()} className="-mr-2 grid size-12 place-items-center" aria-label="Abrir menu" aria-haspopup="dialog"><Menu size={28} aria-hidden /></button>
+          </div>
         </div>
         <div className="trena" aria-hidden="true"><span ref={fita} className={`trena-fita ${tom === 'zarcao' ? '!bg-grafite' : ''}`} /></div>
       </header>
@@ -92,11 +92,6 @@ export function Cabecalho({ base = '' }: { base?: string }) {
           </div>
         </div>
       </dialog>
-
-      <div inert={!barra} className={`fixed inset-x-0 bottom-0 z-40 grid grid-cols-[auto_1fr] gap-2 bg-grafite p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-nevoa transition-transform duration-300 ease-montagem lg:hidden ${barra ? '' : 'translate-y-full'}`}>
-        <a href={empresa.telefoneLink} className="botao botao-linha" aria-label={`Ligar para ${empresa.telefone}`}><Phone size={20} aria-hidden /></a>
-        <a href={`${base}#orcamento`} className="botao botao-principal">Pedir orçamento</a>
-      </div>
     </>
   );
 }

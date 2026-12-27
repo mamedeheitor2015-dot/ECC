@@ -32,7 +32,7 @@ export function Rodape({ base = '' }: { base?: string }) {
           </ul>
         </nav>
       </div>
-      <div className="conteudo flex flex-col gap-2 border-t border-grafite-3 py-6 text-[0.95rem] text-aco-claro md:flex-row md:justify-between">
+      <div className="conteudo flex flex-col gap-2 border-t border-grafite-3 pb-24 pt-6 text-[0.95rem] text-aco-claro md:flex-row md:justify-between">
         <p>Os modelos 3D e desenhos deste site são ilustrativos e não representam obras executadas.</p>
         <a href="#inicio" className="link shrink-0 py-1 text-nevoa">Voltar ao início</a>
       </div>

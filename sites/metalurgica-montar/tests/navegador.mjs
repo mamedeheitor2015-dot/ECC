@@ -162,6 +162,20 @@ const testes = {
     assert.equal(controle.recebidos[0].cidade, 'Conquista');
     await fechar();
   },
+  'hospedagem: tolera o que a Netlify insere no HTML': async () => {
+    const { p, url, problemas, fechar } = await abrir(mesa);
+    await p.route(`${url}/`, async (r) => {
+      const html = await (await r.fetch()).text();
+      const alterado = html.replace('<meta charSet="utf-8"/>', '$&\n<!-- hospedagem -->') + '\n<script async src="/icon.svg"></script>\n';
+      assert.notEqual(alterado.indexOf('<!-- hospedagem -->'), -1);
+      await r.fulfill({ body: alterado, contentType: 'text/html' });
+    });
+    await p.route('**/icon.svg', (r) => r.fulfill({ body: '', contentType: 'text/javascript' }));
+    await p.reload({ waitUntil: 'networkidle' });
+    assert.deepEqual(problemas, []);
+    assert.equal(await p.getAttribute('html', 'data-cena'), '3d');
+    await fechar();
+  },
   'navegação: menu do celular, foco e âncora': async () => {
     const { p, problemas, fechar } = await abrir(celular);
     await p.tap('[aria-label="Abrir menu"]');
@@ -172,6 +186,7 @@ const testes = {
     await p.tap('dialog.menu a:text("Processo")');
     await p.waitForFunction(() => Math.abs(document.querySelector('#processo').getBoundingClientRect().top - 68) < 4, null, { timeout: 8000 });
     assert.ok(!(await p.locator('dialog.menu').isVisible()));
+    assert.ok(await p.locator('header a:text-is("Orçamento")').isVisible(), 'orçamento sempre à mão no celular');
     const alvos = await p.evaluate(() => [...document.querySelectorAll('button,a.botao,.opcao span,input:not([type=radio]):not([type=hidden])')].filter((n) => n.checkVisibility() && !n.closest('[hidden]') && n.getBoundingClientRect().height < 44).map((n) => n.outerHTML.slice(0, 90)));
     assert.deepEqual(alvos, [], 'alvos de toque com 44 px');
     assert.deepEqual(problemas, []);

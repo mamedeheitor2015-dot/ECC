@@ -34,9 +34,10 @@ export const viewport: Viewport = { themeColor: '#d3d9dc', width: 'device-width'
 
 /**
  * Decide antes da primeira pintura entre a cena 3D e os desenhos estáticos.
+ * Também retira do <head> as quebras de linha que a Netlify insere: o React as trata como erro de hidratação.
  * Estático: movimento reduzido, economia de dados, aparelho fraco, tela muito baixa ou sem WebGL 2.
  */
-const escolherCena = `(function(d,n){try{var c=n.connection||{};d.dataset.cena=(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||n.deviceMemory<4||n.hardwareConcurrency<4||innerHeight<480||!window.WebGL2RenderingContext)?'estatica':'3d'}catch(e){}})(document.documentElement,navigator)`;
+const escolherCena = `(function(d,n){[].slice.call(document.head.childNodes).forEach(function(x){if(x.nodeType===3)x.remove()});try{var c=n.connection||{};d.dataset.cena=(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||n.deviceMemory<4||n.hardwareConcurrency<4||innerHeight<480||!window.WebGL2RenderingContext)?'estatica':'3d'}catch(e){}})(document.documentElement,navigator)`;
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

@@ -217,9 +217,10 @@ export function Palco({ hero, desenhos, desenhosPecas, desenhoPecas }: Props) {
           </article>
         </div>
 
-        <p className="nota-modelo so-3d absolute right-[var(--margem)] top-[calc(var(--topo)+0.6rem)] bg-grafite/85 px-2 py-0.5 text-sm text-aco-claro">Modelo ilustrativo, não é obra executada</p>
+        <p className="nota-modelo so-3d absolute bottom-[4.5rem] left-[calc(var(--margem)-0.5rem)] md:bottom-auto md:left-auto md:right-[var(--margem)] md:top-[calc(var(--topo)+0.6rem)] bg-grafite/85 px-2 py-0.5 text-sm text-aco-claro">Modelo ilustrativo, não é obra executada</p>
 
-        <nav className="regua-etapas absolute inset-x-0 bottom-0 grid-cols-6 gap-1 px-[var(--margem)] pb-3" aria-label="Etapas da montagem">
+        {/* O canto inferior direito fica livre: a hospedagem gratuita exibe um selo ali. */}
+        <nav className="regua-etapas absolute inset-x-0 top-[var(--topo)] grid-cols-6 gap-1 px-[var(--margem)] md:bottom-0 md:top-auto md:pb-3 md:pr-60" aria-label="Etapas da montagem">
           {rotulos.map((r, i) => (
             <button key={r} type="button" onClick={() => irPara(i)} aria-current={etapa === i ? 'step' : undefined} className="group flex min-h-11 flex-col pt-2 text-left text-sm font-medium leading-tight sm:text-[0.95rem]" style={{ color: 'var(--traco)' }}>
               <span className="mb-1.5 block h-1 w-full overflow-hidden bg-aco/40 transition-transform group-hover:scale-y-200">

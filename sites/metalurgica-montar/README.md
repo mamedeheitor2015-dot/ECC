@@ -18,6 +18,11 @@ npm run test:navegador      # ponta a ponta sobre out/ (precisa do Playwright)
 
 ## Publicar na Netlify
 
+Endereço atual: <https://montarestruturas.netlify.app>, enviado pela API, sem ligação com o repositório: um push não atualiza o site.
+A Netlify recusou todos os nomes testados que contêm "meta" (como `metalurgica-montar`).
+Os cabeçalhos ficam em `public/_headers`, para valerem também nesse tipo de envio.
+Confira também a aba de spam dos formulários: o pedido de teste caiu lá.
+
 1. Crie um site apontando para o repositório, com `sites/metalurgica-montar` como diretório base. O `netlify.toml` cuida do resto.
 2. Em **Forms**, ative a detecção de formulários e faça um novo deploy. O formulário `orcamento` aparece na lista.
 3. Ainda em **Forms**, cadastre o e-mail que deve ser avisado a cada pedido.
